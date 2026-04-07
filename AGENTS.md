@@ -10,7 +10,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Project Overview
 
-Personal portfolio website built with Next.js 16 (App Router).
+Personal portfolio website for Waqar Ahmad (waqarahmad.dev) — serves as resume, portfolio, client acquisition, and professional brand hub. Built with Next.js 16 App Router. All pages are statically generated.
 
 ## Tech Stack
 
@@ -25,21 +25,107 @@ Personal portfolio website built with Next.js 16 (App Router).
 - **Testing**: Vitest 4.x + React Testing Library
 - **Git Hooks**: Husky 9 + lint-staged
 
+**Runtime dependencies added:**
+
+- `clsx` + `tailwind-merge` — conditional class merging via `cn()` in `@/lib/utils`
+- `zod` — server-side form validation in Server Actions
+- `resend` — email delivery for the contact form Server Action
+
 ## Key Directories
 
 ```
 src/
-  app/           # App Router pages and layouts
-    __tests__/   # Tests colocated with app routes
-    globals.css  # Global styles (Tailwind imports)
-    layout.tsx   # Root layout
-    page.tsx     # Home page
-public/          # Static assets (images, fonts, favicons)
+  app/                        # App Router pages and layouts
+    layout.tsx                # Root layout — metadata, fonts, dark mode class
+    page.tsx                  # Home page (/)
+    about/page.tsx            # /about
+    projects/page.tsx         # /projects
+    projects/[slug]/page.tsx  # /projects/[slug] — static via generateStaticParams
+    services/page.tsx         # /services
+    contact/page.tsx          # /contact
+    resume/page.tsx           # /resume
+    not-found.tsx             # Custom 404
+    sitemap.ts                # Dynamic sitemap
+    robots.ts                 # robots.txt
+    globals.css               # Design tokens, base styles, animations
+    __tests__/                # Tests colocated with app routes
+  components/
+    layout/                   # Header, Footer, MobileMenu, ThemeProvider, ThemeToggle
+    ui/                       # Button, Badge, Card, SectionHeading, Container, AnimatedCounter
+    sections/                 # Page-specific section components
+      hero/                   # Hero section
+      about/                  # Timeline, SkillsGrid, PhilosophyCards
+      projects/               # ProjectCard, ProjectFilter, ProjectGrid, ProjectDetail
+      services/               # ServiceCard, WorkflowSteps, EngagementModels
+      testimonials/           # TestimonialCard, TestimonialCarousel
+      contact/                # ContactForm, SocialLinks
+      resume/                 # ResumeTimeline, SkillBars, DownloadResume
+      stats/                  # StatsBar
+  data/                       # All site content as typed TypeScript files
+    site-config.ts            # Site-wide constants (URL, author, social links)
+    navigation.ts             # navLinks[] and socialLinks[] arrays
+    profile.ts                # Bio, stats, interests, philosophy
+    skills.ts                 # Skills[] with categories and proficiency
+    experience.ts             # Work history timeline
+    education.ts              # Education + continuous learning
+    projects.ts               # 18 projects with slugs, tags, problem/solution/result
+    services.ts               # 7 services, workflowSteps, engagementModels
+    testimonials.ts           # 5 client testimonials
+  lib/
+    utils.ts                  # cn() helper (clsx + tailwind-merge), slugify, formatDate
+    metadata.ts               # createMetadata() helper for per-page SEO
+    actions/
+      contact.ts              # Server Action: validates with Zod, sends via Resend
+  types/
+    index.ts                  # All shared interfaces: Project, Service, Skill, Experience, etc.
+  hooks/
+    useInView.ts              # Intersection Observer for scroll-triggered animations
+    useMediaQuery.ts          # Responsive breakpoint detection
+public/
+  og-default.png              # Default Open Graph image (1200×630)
+  images/
+    projects/                 # Project screenshots as .webp files
 ```
 
 ## Path Aliases
 
 - `@/*` maps to `./src/*` (configured in tsconfig.json)
+
+## Environment Variables
+
+Defined in `.env.example`. Required at runtime:
+
+| Variable               | Purpose                                       |
+| ---------------------- | --------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (`https://waqarahmad.dev`) |
+| `RESEND_API_KEY`       | Email delivery for contact form               |
+| `CONTACT_EMAIL`        | Destination inbox for contact form            |
+| `NEXT_PUBLIC_CAL_LINK` | Cal.com booking URL                           |
+
+## Design System
+
+**Theme:** Dark & minimal. Dark mode only — no light mode toggle.
+
+**Color tokens** (defined in `globals.css` `@theme inline`):
+
+- Surfaces: `--color-surface-0` (#080808) through `--color-surface-4` (#282828)
+- Text: `--color-text-primary` (#ededed), `--color-text-secondary` (#a1a1a1), `--color-text-muted` (#666)
+- Borders: `--color-border` (#222), `--color-border-subtle` (#1a1a1a)
+- Brand primary: teal/cyan — `--color-teal-500` (`oklch(0.65 0.15 192)`)
+- Brand accent: amber — `--color-amber-500` (`oklch(0.75 0.16 75)`)
+
+**Typography:** Geist Sans (`--font-sans`) for body/headings. Geist Mono (`--font-mono`) for tech badges, code, and stat numbers.
+
+**Animations:** Scroll-triggered via `useInView` hook (Intersection Observer). CSS keyframes in `globals.css`: `fade-up`, `fade-in`, `slide-in-right`. Always respect `prefers-reduced-motion`.
+
+## Content Architecture
+
+All site content lives in `src/data/*.ts` as typed TypeScript arrays/objects — no CMS, no MDX, no external fetch at build time. This means:
+
+- All pages are **fully static** (`output: 'export'` compatible)
+- To add/edit content, edit the relevant data file and redeploy
+- `/projects/[slug]` uses `generateStaticParams()` sourced from `projects.ts`
+- The `Project` type requires `slug`, `problem`, `solution`, `result` — fill all fields
 
 ## Commands
 
@@ -62,14 +148,19 @@ public/          # Static assets (images, fonts, favicons)
 - Tests use the pattern `*.test.tsx` and live in `__tests__/` directories colocated with their source.
 - Imports use the `@/` alias for anything under `src/`.
 - CSS: Use Tailwind utility classes. Avoid custom CSS except in `globals.css`.
-- Server Components by default. Add `"use client"` only when client interactivity is needed.
+- Server Components by default. Add `"use client"` only for: ThemeToggle, MobileMenu, ContactForm, TestimonialCarousel, ProjectFilter, AnimatedCounter, and hooks.
+- Use `cn()` from `@/lib/utils` for all conditional class merging — never string concatenation.
+- Use `interface` over `type` for object shapes (per CLAUDE.md). All shared types live in `@/types/index.ts`.
 
 ## Do-Nots
 
 - Do NOT use the Pages Router. This project uses App Router exclusively.
 - Do NOT install `moment`, `lodash`, or `jQuery`. Use native APIs or lightweight alternatives.
+- Do NOT install UI component libraries (shadcn, Radix, MUI, etc.) — build lean custom components.
+- Do NOT add framer-motion or GSAP — use CSS transitions and the `useInView` hook for animations.
 - Do NOT use `any` type. Use `unknown` and narrow, or define proper types.
 - Do NOT commit `.env.local` or any file matching `.env*` (except `.env.example`).
 - Do NOT modify `next-env.d.ts` (auto-generated).
 - Do NOT use `require()`. Use ESM `import` exclusively.
 - Do NOT bypass ESLint or Prettier (`// eslint-disable`, `// prettier-ignore`) without a comment explaining why.
+- Do NOT add content directly to page files — put it in the appropriate `src/data/*.ts` file instead.

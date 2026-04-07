@@ -19,6 +19,8 @@ See `.agent/ARCHITECTURE.md` for a full index.
 2. Run `pnpm lint` and `pnpm format:check` before considering a task done.
 3. Run `pnpm test:run` after modifying any component that has tests.
 4. When creating a new route, always include a corresponding test file.
+5. All site content goes in `src/data/*.ts` — never hardcode content in page or component files.
+6. Copy `.env.example` to `.env.local` and fill in values before running locally.
 
 ## Code Style
 
