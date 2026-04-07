@@ -1,23 +1,34 @@
 import { render, screen } from "@testing-library/react";
 import Page from "../page";
 
-vi.mock("next/image", () => ({
-  default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
-    // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-    return <img {...props} />;
-  },
-}));
-
 describe("Home Page", () => {
   it("renders without crashing", () => {
     render(<Page />);
-    expect(
-      screen.getByRole("img", { name: /next\.js logo/i }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
   });
 
-  it("renders the main heading", () => {
+  it("renders the hero section with name", () => {
     render(<Page />);
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    expect(screen.getByText("Waqar Ahmad")).toBeInTheDocument();
+  });
+
+  it("renders the services section", () => {
+    render(<Page />);
+    expect(screen.getByText("What I Do")).toBeInTheDocument();
+  });
+
+  it("renders the featured projects section", () => {
+    render(<Page />);
+    expect(screen.getByText("Featured Work")).toBeInTheDocument();
+  });
+
+  it("renders the testimonials section", () => {
+    render(<Page />);
+    expect(screen.getByText("Client Feedback")).toBeInTheDocument();
+  });
+
+  it("renders the CTA section", () => {
+    render(<Page />);
+    expect(screen.getByText("Get in Touch")).toBeInTheDocument();
   });
 });

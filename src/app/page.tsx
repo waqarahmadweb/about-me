@@ -1,65 +1,101 @@
-import Image from "next/image";
+import { Hero } from "@/components/sections/hero/Hero";
+import { StatsBar } from "@/components/sections/stats/StatsBar";
+import { ServiceCard } from "@/components/sections/services/ServiceCard";
+import { ProjectGrid } from "@/components/sections/projects/ProjectGrid";
+import { TestimonialCarousel } from "@/components/sections/testimonials/TestimonialCarousel";
+import { Container } from "@/components/ui/Container";
+import { SectionHeading } from "@/components/ui/SectionHeading";
+import { Button } from "@/components/ui/Button";
+import { services } from "@/data/services";
+import { featuredProjects } from "@/data/projects";
+import { testimonials } from "@/data/testimonials";
+import { siteConfig } from "@/data/site-config";
 
 export default function Home() {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 sm:items-start dark:bg-black">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl leading-10 font-semibold tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="bg-foreground text-background flex h-12 w-full items-center justify-center gap-2 rounded-full px-5 transition-colors hover:bg-[#383838] md:w-[158px] dark:hover:bg-[#ccc]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] md:w-[158px] dark:border-white/[.145] dark:hover:bg-[#1a1a1a]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      {/* Hero */}
+      <Hero />
+
+      {/* Stats */}
+      <StatsBar />
+
+      {/* Services Preview */}
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            title="What I Do"
+            subtitle="End-to-end engineering across the full stack — from architecture to deployment."
+          />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.slice(0, 6).map((service) => (
+              <ServiceCard key={service.id} service={service} />
+            ))}
+          </div>
+          <div className="mt-10 text-center">
+            <Button href="/services" variant="secondary">
+              View All Services
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* Featured Projects */}
+      <section className="border-border bg-surface-1/50 border-t py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            title="Featured Work"
+            subtitle="Selected projects that showcase real-world problem solving."
+          />
+          <ProjectGrid projects={featuredProjects} />
+          <div className="mt-10 text-center">
+            <Button href="/projects" variant="secondary">
+              View All Projects
+            </Button>
+          </div>
+        </Container>
+      </section>
+
+      {/* Testimonials */}
+      <section className="py-20 sm:py-28">
+        <Container>
+          <SectionHeading
+            title="Client Feedback"
+            subtitle="What people say after working with me."
+          />
+          <div className="mx-auto max-w-2xl">
+            <TestimonialCarousel testimonials={testimonials} />
+          </div>
+        </Container>
+      </section>
+
+      {/* CTA */}
+      <section className="border-border border-t py-20 sm:py-28">
+        <Container>
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="text-text-primary text-3xl font-bold tracking-tight sm:text-4xl">
+              Let&apos;s Build Something Together
+            </h2>
+            <p className="text-text-secondary mt-4 text-lg">
+              Have a project in mind? I&apos;m available for freelance work and
+              long-term technical partnerships.
+            </p>
+            <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
+              <Button href="/contact" size="lg">
+                Get in Touch
+              </Button>
+              <Button
+                href={siteConfig.links.cal}
+                variant="secondary"
+                size="lg"
+                external
+              >
+                Book a Call
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </section>
+    </>
   );
 }
