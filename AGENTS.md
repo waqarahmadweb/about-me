@@ -148,7 +148,7 @@ All site content lives in `src/data/*.ts` as typed TypeScript arrays/objects —
 - Tests use the pattern `*.test.tsx` and live in `__tests__/` directories colocated with their source.
 - Imports use the `@/` alias for anything under `src/`.
 - CSS: Use Tailwind utility classes. Avoid custom CSS except in `globals.css`.
-- Server Components by default. Add `"use client"` only for: ThemeProvider, Header (uses `usePathname` + `useState`), MobileMenu, ContactForm, TestimonialCarousel, ProjectFilter, AnimatedCounter, and hooks.
+- Server Components by default. Add `"use client"` only for: ThemeProvider, Header (uses `usePathname` + `useState`), MobileMenu, ContactForm, TestimonialCarousel, ProjectFilter, AnimatedCounter, DownloadResume, and hooks.
 - Use `cn()` from `@/lib/utils` for all conditional class merging — never string concatenation.
 - Use `interface` over `type` for object shapes (per CLAUDE.md). All shared types live in `@/types/index.ts`.
 
