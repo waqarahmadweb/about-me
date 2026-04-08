@@ -1,6 +1,7 @@
 import { createMetadata } from "@/lib/metadata";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { Timeline } from "@/components/sections/about/Timeline";
 import { SkillsGrid } from "@/components/sections/about/SkillsGrid";
 import { PhilosophyCards } from "@/components/sections/about/PhilosophyCards";
@@ -21,52 +22,68 @@ export default function AboutPage() {
       {/* Bio */}
       <section className="pt-32 pb-20 sm:pt-40 sm:pb-28">
         <Container>
-          <SectionHeading title="About Me" subtitle={profile.tagline} />
-          <div className="mx-auto max-w-3xl space-y-4">
-            {profile.bio.map((paragraph, i) => (
-              <p
-                key={i}
-                className="text-text-secondary text-base leading-relaxed"
-              >
-                {paragraph}
-              </p>
-            ))}
-          </div>
+          <AnimateOnScroll>
+            <SectionHeading title="About Me" subtitle={profile.tagline} />
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <div className="mx-auto max-w-3xl space-y-4">
+              {profile.bio.map((paragraph, i) => (
+                <p
+                  key={i}
+                  className="text-text-secondary text-base leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          </AnimateOnScroll>
         </Container>
       </section>
 
       {/* Experience Timeline */}
       <section className="border-border border-t py-20 sm:py-28">
         <Container>
-          <SectionHeading
-            title="Experience"
-            subtitle="Where I've worked and what I've built."
-          />
-          <Timeline experience={experience} />
+          <AnimateOnScroll>
+            <SectionHeading
+              title="Experience"
+              subtitle="Where I've worked and what I've built."
+            />
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <Timeline experience={experience} />
+          </AnimateOnScroll>
         </Container>
       </section>
 
       {/* Skills */}
       <section className="border-border bg-surface-1/50 border-t py-20 sm:py-28">
         <Container>
-          <SectionHeading
-            title="Technical Skills"
-            subtitle="Technologies I work with across the full stack."
-          />
-          <SkillsGrid skills={skills} categories={skillCategories} />
+          <AnimateOnScroll>
+            <SectionHeading
+              title="Technical Skills"
+              subtitle="Technologies I work with across the full stack."
+            />
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <SkillsGrid skills={skills} categories={skillCategories} />
+          </AnimateOnScroll>
         </Container>
       </section>
 
       {/* Philosophy & Interests */}
       <section className="border-border border-t py-20 sm:py-28">
         <Container>
-          <SectionHeading
-            title="Philosophy & Interests"
-            subtitle="How I think and what drives me."
-          />
-          <div className="mx-auto max-w-3xl">
-            <PhilosophyCards />
-          </div>
+          <AnimateOnScroll>
+            <SectionHeading
+              title="Philosophy & Interests"
+              subtitle="How I think and what drives me."
+            />
+          </AnimateOnScroll>
+          <AnimateOnScroll delay={100}>
+            <div className="mx-auto max-w-3xl">
+              <PhilosophyCards />
+            </div>
+          </AnimateOnScroll>
         </Container>
       </section>
     </>
