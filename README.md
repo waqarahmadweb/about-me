@@ -1,36 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hi, I'm Waqar Ahmad
 
-## Getting Started
+**Senior Full-Stack Developer & WordPress Solutions Architect**
 
-First, run the development server:
+I build and scale production platforms for startups, agencies, and service businesses worldwide. 5+ years bridging robust WordPress infrastructures with modern React/Next.js/Node.js stacks and AI-driven automation.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+I don't just execute tasks. I architect systems.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### What I Work With
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Frontend** &mdash; React, Next.js, TypeScript, Tailwind CSS
 
-## Learn More
+**Backend** &mdash; Node.js, NestJS, PHP, REST APIs, JWT/OAuth2
 
-To learn more about Next.js, take a look at the following resources:
+**WordPress** &mdash; Custom Plugins, Custom Themes, WooCommerce, Hooks & Filters, Plugin Debugging
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**Data** &mdash; PostgreSQL, MySQL, Prisma ORM
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**DevOps** &mdash; Docker, NGINX, DigitalOcean, Vercel, Linux/SSH
 
-## Deploy on Vercel
+**AI & Automation** &mdash; OpenAI API, n8n, LangChain, Custom AI Agents
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### By the Numbers
+
+- **50+** websites launched
+- **20+** custom WordPress plugins built
+- **5.0** rating on Fiverr
+- **5+** years of production experience
+
+---
+
+### What I Do
+
+- **Technical Partner / Fractional CTO** &mdash; Strategic leadership for founders and growing teams
+- **Full-Stack Application Development** &mdash; Production-ready React, Next.js, and Node.js platforms
+- **WordPress Plugin & Theme Engineering** &mdash; Custom-built solutions beyond off-the-shelf limitations
+- **WooCommerce & E-Commerce** &mdash; Storefronts, payment flows, and inventory systems
+- **Site Rescue & Performance** &mdash; Root-cause debugging, security hardening, speed optimization
+- **DevOps & Deployment** &mdash; Docker, CI/CD, cloud infrastructure, and monitoring
+- **AI Automation** &mdash; Custom agents, workflow automation, and AI-powered tools
+
+---
+
+### About This Repo
+
+This is the source code for my personal portfolio at [waqarahmad.dev](https://waqarahmad.dev). Built with:
+
+- **Next.js 16** (App Router, static export)
+- **TypeScript** (strict mode)
+- **Tailwind CSS v4**
+- **React 19**
+
+Fully static, zero CMS &mdash; all content lives in typed TypeScript data files. Dark theme, scroll animations, structured data, and SEO baked in.
+
+---
+
+### Let's Work Together
+
+- [waqarahmad.dev](https://waqarahmad.dev)
+- [LinkedIn](https://www.linkedin.com/in/iahmadwaqar/)
+- [GitHub](https://github.com/waqarahmadweb)
+- [Fiverr](https://www.fiverr.com/iwaqar_ahmad)
+- [Book a Call](https://cal.com/waqar-ahmad-web)
+- waqarahmadweb@gmail.com
