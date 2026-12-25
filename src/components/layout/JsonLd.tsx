@@ -1,10 +1,9 @@
 import { siteConfig } from "@/data/site-config";
 import { profile } from "@/data/profile";
 import { services } from "@/data/services";
-import { testimonials } from "@/data/testimonials";
 
 interface JsonLdProps {
-  type: "person" | "website" | "services" | "reviews";
+  type: "person" | "website" | "services";
 }
 
 const getPersonSchema = () => ({
@@ -21,11 +20,7 @@ const getPersonSchema = () => ({
     addressLocality: "Islamabad",
     addressCountry: "PK",
   },
-  sameAs: [
-    siteConfig.links.github,
-    siteConfig.links.linkedin,
-    siteConfig.links.fiverr,
-  ],
+  sameAs: [siteConfig.links.github, siteConfig.links.linkedin],
   knowsAbout: [
     "Full-Stack Development",
     "WordPress",
@@ -68,31 +63,10 @@ const getServicesSchema = () => ({
   })),
 });
 
-const getReviewsSchema = () => ({
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: siteConfig.name,
-  url: siteConfig.url,
-  review: testimonials.map((t) => ({
-    "@type": "Review",
-    reviewBody: t.quote,
-    author: {
-      "@type": "Person",
-      name: t.author,
-    },
-    reviewRating: {
-      "@type": "Rating",
-      ratingValue: 5,
-      bestRating: 5,
-    },
-  })),
-});
-
 const schemaMap = {
   person: getPersonSchema,
   website: getWebSiteSchema,
   services: getServicesSchema,
-  reviews: getReviewsSchema,
 } as const;
 
 export const JsonLd = ({ type }: JsonLdProps) => {

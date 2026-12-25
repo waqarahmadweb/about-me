@@ -1,4 +1,6 @@
-# Implementation Roadmap — waqarahmad.dev
+# Implementation Roadmap
+
+History of the first build. Some parts, such as testimonials and skill bars, were removed later.
 
 ## Phase 1: Foundation
 
@@ -163,7 +165,7 @@
 
 - [ ] Push to GitHub as `waqarahmadweb/about-me`
 - [ ] Connect repo to Vercel
-- [ ] Configure `waqarahmad.dev` domain DNS
+- [ ] Configure the domain DNS
 - [ ] Set environment variables (RESEND_API_KEY, CONTACT_EMAIL, etc.)
 - [ ] Submit sitemap to Google Search Console
 

@@ -50,19 +50,19 @@ export const Timeline = ({ experience }: TimelineProps) => {
                 {exp.company} · {exp.location}
               </p>
 
-              {/* Key achievements */}
+              {/* Highlights */}
               <ul
                 className={cn(
                   "mt-3 space-y-1",
                   i % 2 === 0 ? "sm:ml-auto sm:text-right" : "",
                 )}
               >
-                {exp.achievements.map((achievement) => (
+                {exp.highlights.slice(0, 3).map((highlight) => (
                   <li
-                    key={achievement}
+                    key={highlight}
                     className="text-text-muted text-sm leading-relaxed"
                   >
-                    {achievement}
+                    {highlight}
                   </li>
                 ))}
               </ul>

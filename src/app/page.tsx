@@ -1,23 +1,18 @@
-import { JsonLd } from "@/components/layout/JsonLd";
 import { Hero } from "@/components/sections/hero/Hero";
 import { StatsBar } from "@/components/sections/stats/StatsBar";
 import { ServiceCard } from "@/components/sections/services/ServiceCard";
 import { ProjectGrid } from "@/components/sections/projects/ProjectGrid";
-import { TestimonialCarousel } from "@/components/sections/testimonials/TestimonialCarousel";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Button } from "@/components/ui/Button";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { services } from "@/data/services";
 import { featuredProjects } from "@/data/projects";
-import { testimonials } from "@/data/testimonials";
 import { siteConfig } from "@/data/site-config";
 
 export default function Home() {
   return (
     <>
-      <JsonLd type="reviews" />
-
       {/* Hero */}
       <Hero />
 
@@ -30,12 +25,12 @@ export default function Home() {
           <AnimateOnScroll>
             <SectionHeading
               title="What I Do"
-              subtitle="End-to-end engineering across the full stack — from architecture to deployment."
+              subtitle="WordPress, full-stack and AI work, from the first fix to long-term care."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {services.slice(0, 6).map((service) => (
+              {services.map((service) => (
                 <ServiceCard key={service.id} service={service} />
               ))}
             </div>
@@ -56,7 +51,7 @@ export default function Home() {
           <AnimateOnScroll>
             <SectionHeading
               title="Featured Work"
-              subtitle="Selected projects that showcase real-world problem solving."
+              subtitle="A few projects that show how I work."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -72,23 +67,6 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-20 sm:py-28">
-        <Container>
-          <AnimateOnScroll>
-            <SectionHeading
-              title="Client Feedback"
-              subtitle="What people say after working with me."
-            />
-          </AnimateOnScroll>
-          <AnimateOnScroll delay={100}>
-            <div className="mx-auto max-w-2xl">
-              <TestimonialCarousel testimonials={testimonials} />
-            </div>
-          </AnimateOnScroll>
-        </Container>
-      </section>
-
       {/* CTA */}
       <section className="border-border border-t py-20 sm:py-28">
         <Container>
@@ -98,8 +76,8 @@ export default function Home() {
                 Let&apos;s Build Something Together
               </h2>
               <p className="text-text-secondary mt-4 text-lg">
-                Have a project in mind? I&apos;m available for freelance work
-                and long-term technical partnerships.
+                Have a project in mind? I&apos;m open to long-term clients, per
+                project, by the hour or monthly.
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <Button href="/contact" size="lg">

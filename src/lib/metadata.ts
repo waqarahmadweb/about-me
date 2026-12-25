@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/data/site-config";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://waqarahmad.dev";
+const BASE_URL = siteConfig.url;
 
 interface PageMeta {
   title: string;

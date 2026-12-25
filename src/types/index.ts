@@ -3,17 +3,14 @@ export interface Project {
   title: string;
   tagline: string;
   description: string;
-  problem: string;
+  problem?: string;
   solution: string;
-  result: string;
+  result?: string;
   techStack: string[];
   tags: ProjectTag[];
   url?: string;
-  imageUrl?: string;
-  client?: string;
   duration: string;
   featured: boolean;
-  order?: number;
 }
 
 export type ProjectTag =
@@ -37,13 +34,6 @@ export interface Service {
   rateRange?: string;
 }
 
-export interface Testimonial {
-  quote: string;
-  author: string;
-  handle?: string;
-  platform: "Fiverr" | "Freelance" | "Direct";
-}
-
 export interface Experience {
   company: string;
   role: string;
@@ -51,9 +41,8 @@ export interface Experience {
   period: string;
   type: "remote" | "on-site" | "hybrid";
   current: boolean;
-  responsibilities: string[];
+  highlights: string[];
   technologies: string[];
-  achievements: string[];
 }
 
 export interface Education {
@@ -61,14 +50,11 @@ export interface Education {
   institution: string;
   location: string;
   period: string;
-  gpa?: string;
-  notes?: string;
 }
 
 export interface Skill {
   name: string;
   category: SkillCategory;
-  proficiency: number;
 }
 
 export type SkillCategory =
@@ -76,7 +62,7 @@ export type SkillCategory =
   | "backend"
   | "wordpress"
   | "database"
-  | "devops"
+  | "quality"
   | "ai"
   | "tools";
 
@@ -108,8 +94,6 @@ export interface SiteConfig {
   links: {
     github: string;
     linkedin: string;
-    fiverr: string;
-    discord: string;
     cal: string;
   };
 }

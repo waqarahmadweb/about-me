@@ -22,11 +22,6 @@ describe("Home Page", () => {
     expect(screen.getByText("Featured Work")).toBeInTheDocument();
   });
 
-  it("renders the testimonials section", () => {
-    render(<Page />);
-    expect(screen.getByText("Client Feedback")).toBeInTheDocument();
-  });
-
   it("renders the CTA section", () => {
     render(<Page />);
     expect(screen.getByText("Get in Touch")).toBeInTheDocument();

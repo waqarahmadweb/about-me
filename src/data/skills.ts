@@ -1,87 +1,91 @@
 import type { Skill } from "@/types";
 
 export const skills: Skill[] = [
-  // Frontend
-  { name: "React", category: "frontend", proficiency: 5 },
-  { name: "Next.js", category: "frontend", proficiency: 5 },
-  { name: "TypeScript", category: "frontend", proficiency: 4 },
-  { name: "JavaScript", category: "frontend", proficiency: 5 },
-  { name: "Tailwind CSS", category: "frontend", proficiency: 5 },
-  { name: "HTML / CSS", category: "frontend", proficiency: 5 },
-
-  // Backend
-  { name: "Node.js", category: "backend", proficiency: 4 },
-  { name: "NestJS", category: "backend", proficiency: 4 },
-  { name: "PHP", category: "backend", proficiency: 5 },
-  { name: "REST APIs", category: "backend", proficiency: 5 },
-  { name: "JWT / OAuth2", category: "backend", proficiency: 4 },
-  { name: "Webhooks", category: "backend", proficiency: 4 },
-
   // WordPress
-  { name: "Custom Plugins", category: "wordpress", proficiency: 5 },
-  { name: "Custom Themes", category: "wordpress", proficiency: 5 },
-  { name: "WooCommerce", category: "wordpress", proficiency: 5 },
-  { name: "Hooks & Filters", category: "wordpress", proficiency: 5 },
-  { name: "Elementor", category: "wordpress", proficiency: 4 },
-  { name: "Plugin Debugging", category: "wordpress", proficiency: 5 },
+  { name: "Custom Plugins", category: "wordpress" },
+  { name: "Custom Themes", category: "wordpress" },
+  { name: "Gutenberg & ACF Blocks", category: "wordpress" },
+  { name: "WooCommerce", category: "wordpress" },
+  { name: "Hooks & Filters", category: "wordpress" },
+  { name: "Plugin Conflicts", category: "wordpress" },
+  { name: "Timber / Twig", category: "wordpress" },
+  { name: "Elementor", category: "wordpress" },
+  { name: "Divi", category: "wordpress" },
 
-  // Database
-  { name: "PostgreSQL", category: "database", proficiency: 4 },
-  { name: "MySQL", category: "database", proficiency: 5 },
-  { name: "Prisma ORM", category: "database", proficiency: 4 },
+  // Front end
+  { name: "React", category: "frontend" },
+  { name: "Next.js", category: "frontend" },
+  { name: "TypeScript", category: "frontend" },
+  { name: "JavaScript", category: "frontend" },
+  { name: "Tailwind CSS", category: "frontend" },
+  { name: "HTML / CSS", category: "frontend" },
 
-  // DevOps
-  { name: "Docker", category: "devops", proficiency: 4 },
-  { name: "NGINX", category: "devops", proficiency: 4 },
-  { name: "DigitalOcean", category: "devops", proficiency: 4 },
-  { name: "Vercel", category: "devops", proficiency: 4 },
-  { name: "PM2", category: "devops", proficiency: 3 },
-  { name: "Linux / SSH", category: "devops", proficiency: 4 },
+  // Back end
+  { name: "PHP", category: "backend" },
+  { name: "Node.js", category: "backend" },
+  { name: "REST APIs", category: "backend" },
+  { name: "Webhooks", category: "backend" },
+  { name: "JWT / OAuth2", category: "backend" },
 
-  // AI & Automation
-  { name: "OpenClaw", category: "ai", proficiency: 5 },
-  { name: "n8n", category: "ai", proficiency: 4 },
-  { name: "Claude Code", category: "ai", proficiency: 5 },
-  { name: "OpenAI API", category: "ai", proficiency: 4 },
-  { name: "KiloCode", category: "ai", proficiency: 4 },
+  // Data and content
+  { name: "MySQL", category: "database" },
+  { name: "PostgreSQL", category: "database" },
+  { name: "Prisma", category: "database" },
+  { name: "Sanity", category: "database" },
+  { name: "Strapi", category: "database" },
+  { name: "Algolia", category: "database" },
 
-  // Tools
-  { name: "Git / GitHub", category: "tools", proficiency: 5 },
-  { name: "Postman", category: "tools", proficiency: 4 },
-  { name: "Composer", category: "tools", proficiency: 4 },
-  { name: "Chrome DevTools", category: "tools", proficiency: 5 },
+  // Quality
+  { name: "Core Web Vitals", category: "quality" },
+  { name: "Schema (JSON-LD)", category: "quality" },
+  { name: "Technical SEO", category: "quality" },
+  { name: "Accessibility", category: "quality" },
+
+  // AI and automation
+  { name: "OpenAI API", category: "ai" },
+  { name: "n8n", category: "ai" },
+  { name: "OpenClaw", category: "ai" },
+  { name: "Claude Code", category: "ai" },
+
+  // Servers and tools
+  { name: "Git", category: "tools" },
+  { name: "Docker", category: "tools" },
+  { name: "NGINX", category: "tools" },
+  { name: "DigitalOcean", category: "tools" },
+  { name: "Vercel", category: "tools" },
+  { name: "cPanel", category: "tools" },
 ];
 
 export const skillCategories: Record<
   Skill["category"],
   { label: string; description: string }
 > = {
-  frontend: {
-    label: "Frontend",
-    description: "React, Next.js, TypeScript & modern UI",
-  },
-  backend: {
-    label: "Backend",
-    description: "Node.js, NestJS, PHP & API architecture",
-  },
   wordpress: {
     label: "WordPress",
-    description: "Plugins, themes, WooCommerce & debugging",
+    description: "Plugins, themes, blocks and WooCommerce",
+  },
+  frontend: {
+    label: "Front End",
+    description: "React, Next.js and TypeScript",
+  },
+  backend: {
+    label: "Back End",
+    description: "PHP, Node.js and APIs",
   },
   database: {
-    label: "Database",
-    description: "PostgreSQL, MySQL & Prisma ORM",
+    label: "Data & Content",
+    description: "Databases, content systems and search",
   },
-  devops: {
-    label: "DevOps",
-    description: "Docker, NGINX, Vercel & Linux servers",
+  quality: {
+    label: "Speed, SEO & Accessibility",
+    description: "Sites that load fast and work for everyone",
   },
   ai: {
     label: "AI & Automation",
-    description: "OpenClaw, n8n & AI-assisted workflows",
+    description: "AI features and less manual work",
   },
   tools: {
-    label: "Tools",
-    description: "Git, Postman, Composer & DevTools",
+    label: "Servers & Tools",
+    description: "Hosting, deployment and version control",
   },
 };

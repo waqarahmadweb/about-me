@@ -8,7 +8,7 @@ import { projects } from "@/data/projects";
 export const metadata = createMetadata({
   title: "Projects | Waqar Ahmad",
   description:
-    "Explore 18+ production projects — from custom booking platforms and AI-powered SaaS to WordPress plugin engineering and e-commerce solutions.",
+    "Selected projects by Waqar Ahmad: WordPress sites and plugins, WooCommerce shops, Next.js apps and AI features.",
   path: "/projects",
 });
 
@@ -19,7 +19,7 @@ export default function ProjectsPage() {
         <AnimateOnScroll>
           <SectionHeading
             title="Projects"
-            subtitle="Real-world problems, production-grade solutions."
+            subtitle="What was wrong, and what I built."
           />
         </AnimateOnScroll>
         <AnimateOnScroll delay={100}>

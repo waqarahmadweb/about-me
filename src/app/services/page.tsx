@@ -13,7 +13,7 @@ import { siteConfig } from "@/data/site-config";
 export const metadata = createMetadata({
   title: "Services | Waqar Ahmad",
   description:
-    "Full-stack development, WordPress architecture, AI automation, and technical consulting. See how I can help your business.",
+    "WordPress websites and plugins, site fixes, full-stack web apps, AI features and monthly care.",
   path: "/services",
 });
 
@@ -28,7 +28,7 @@ export default function ServicesPage() {
           <AnimateOnScroll>
             <SectionHeading
               title="Services"
-              subtitle="End-to-end engineering — from architecture to deployment."
+              subtitle="WordPress, full-stack and AI work, from the first fix to long-term care."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -47,7 +47,7 @@ export default function ServicesPage() {
           <AnimateOnScroll>
             <SectionHeading
               title="How I Work"
-              subtitle="A structured process that eliminates surprises."
+              subtitle="Seven steps, from the first talk to long-term care."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -61,8 +61,8 @@ export default function ServicesPage() {
         <Container>
           <AnimateOnScroll>
             <SectionHeading
-              title="Engagement Models"
-              subtitle="Choose the structure that fits your project."
+              title="Ways to Pay"
+              subtitle="Pick the one that fits your project."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>

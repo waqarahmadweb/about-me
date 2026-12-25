@@ -10,7 +10,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Project Overview
 
-Personal portfolio website for Waqar Ahmad (waqarahmad.dev) — serves as resume, portfolio, client acquisition, and professional brand hub. Built with Next.js 16 App Router. All pages are statically generated.
+Personal portfolio website for Waqar Ahmad — resume, portfolio and services. The code is not deployed; the live website is https://waqar-web.tryme.co. Built with Next.js 16 App Router. All pages are statically generated.
 
 ## Tech Stack
 
@@ -57,20 +57,18 @@ src/
       about/                  # Timeline, SkillsGrid, PhilosophyCards
       projects/               # ProjectCard, ProjectFilter, ProjectGrid, ProjectDetail
       services/               # ServiceCard, WorkflowSteps, EngagementModels
-      testimonials/           # TestimonialCard, TestimonialCarousel
       contact/                # ContactForm, SocialLinks
-      resume/                 # ResumeTimeline, SkillBars, DownloadResume
+      resume/                 # ResumeTimeline, DownloadResume
       stats/                  # StatsBar
   data/                       # All site content as typed TypeScript files
     site-config.ts            # Site-wide constants (URL, author, social links)
     navigation.ts             # navLinks[] and socialLinks[] arrays
     profile.ts                # Bio, stats, interests, philosophy
-    skills.ts                 # Skills[] with categories and proficiency
+    skills.ts                 # Skills[] with categories
     experience.ts             # Work history timeline
-    education.ts              # Education + continuous learning
-    projects.ts               # 18 projects with slugs, tags, problem/solution/result
-    services.ts               # 7 services, workflowSteps, engagementModels
-    testimonials.ts           # 5 client testimonials
+    education.ts              # Degree
+    projects.ts               # 7 projects with slugs, tags, problem/solution/result
+    services.ts               # 5 services, workflowSteps, engagementModels
   lib/
     utils.ts                  # cn() helper (clsx + tailwind-merge), slugify, formatDate
     metadata.ts               # createMetadata() helper for per-page SEO
@@ -95,12 +93,12 @@ public/
 
 Defined in `.env.example`. Required at runtime:
 
-| Variable               | Purpose                                       |
-| ---------------------- | --------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (`https://waqarahmad.dev`) |
-| `RESEND_API_KEY`       | Email delivery for contact form               |
-| `CONTACT_EMAIL`        | Destination inbox for contact form            |
-| `NEXT_PUBLIC_CAL_LINK` | Cal.com booking URL                           |
+| Variable               | Purpose                                           |
+| ---------------------- | ------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | Canonical site URL (`https://waqar-web.tryme.co`) |
+| `RESEND_API_KEY`       | Email delivery for contact form                   |
+| `CONTACT_EMAIL`        | Destination inbox for contact form                |
+| `NEXT_PUBLIC_CAL_LINK` | Cal.com booking URL                               |
 
 ## Design System
 
@@ -125,7 +123,7 @@ All site content lives in `src/data/*.ts` as typed TypeScript arrays/objects —
 - All pages are **fully static** (`output: 'export'` compatible)
 - To add/edit content, edit the relevant data file and redeploy
 - `/projects/[slug]` uses `generateStaticParams()` sourced from `projects.ts`
-- The `Project` type requires `slug`, `problem`, `solution`, `result` — fill all fields
+- The `Project` type requires `slug` and `solution`; `problem` and `result` are optional, leave them out when there is no proven fact
 
 ## Commands
 
@@ -148,7 +146,7 @@ All site content lives in `src/data/*.ts` as typed TypeScript arrays/objects —
 - Tests use the pattern `*.test.tsx` and live in `__tests__/` directories colocated with their source.
 - Imports use the `@/` alias for anything under `src/`.
 - CSS: Use Tailwind utility classes. Avoid custom CSS except in `globals.css`.
-- Server Components by default. Add `"use client"` only for: ThemeProvider, Header (uses `usePathname` + `useState`), MobileMenu, ContactForm, TestimonialCarousel, ProjectFilter, AnimatedCounter, DownloadResume, and hooks.
+- Server Components by default. Add `"use client"` only for: ThemeProvider, Header (uses `usePathname` + `useState`), MobileMenu, ContactForm, ProjectFilter, AnimatedCounter, DownloadResume, and hooks.
 - Use `cn()` from `@/lib/utils` for all conditional class merging — never string concatenation.
 - Use `interface` over `type` for object shapes (per CLAUDE.md). All shared types live in `@/types/index.ts`.
 

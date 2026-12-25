@@ -17,15 +17,10 @@ export const PhilosophyCards = () => {
       <div className="grid gap-4 sm:grid-cols-2">
         {profile.interests.map((interest) => (
           <div
-            key={interest.title}
-            className="border-border bg-surface-1 rounded-lg border p-5"
+            key={interest}
+            className="border-border bg-surface-1 text-text-primary rounded-lg border p-5 text-sm font-semibold"
           >
-            <h3 className="text-text-primary text-sm font-semibold">
-              {interest.title}
-            </h3>
-            <p className="text-text-muted mt-1 text-sm">
-              {interest.description}
-            </p>
+            {interest}
           </div>
         ))}
       </div>

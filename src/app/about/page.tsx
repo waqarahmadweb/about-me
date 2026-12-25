@@ -12,7 +12,7 @@ import { skills, skillCategories } from "@/data/skills";
 export const metadata = createMetadata({
   title: "About | Waqar Ahmad",
   description:
-    "Learn about Waqar Ahmad — a Senior Full-Stack Developer & WordPress Solutions Architect with 5+ years of experience building and scaling production platforms.",
+    "About Waqar Ahmad, WordPress engineer, full-stack developer and AI specialist in Islamabad, Pakistan.",
   path: "/about",
 });
 
@@ -61,7 +61,7 @@ export default function AboutPage() {
           <AnimateOnScroll>
             <SectionHeading
               title="Technical Skills"
-              subtitle="Technologies I work with across the full stack."
+              subtitle="What I work with."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -70,13 +70,13 @@ export default function AboutPage() {
         </Container>
       </section>
 
-      {/* Philosophy & Interests */}
+      {/* Motto & Interests */}
       <section className="border-border border-t py-20 sm:py-28">
         <Container>
           <AnimateOnScroll>
             <SectionHeading
-              title="Philosophy & Interests"
-              subtitle="How I think and what drives me."
+              title="Motto & Interests"
+              subtitle="How I think, and what I do away from work."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>

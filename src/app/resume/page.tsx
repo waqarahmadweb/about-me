@@ -3,17 +3,16 @@ import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { AnimateOnScroll } from "@/components/ui/AnimateOnScroll";
 import { ResumeTimeline } from "@/components/sections/resume/ResumeTimeline";
-import { SkillBars } from "@/components/sections/resume/SkillBars";
+import { SkillsGrid } from "@/components/sections/about/SkillsGrid";
 import { DownloadResume } from "@/components/sections/resume/DownloadResume";
 import { experience } from "@/data/experience";
-import { education, continuousLearning } from "@/data/education";
+import { education } from "@/data/education";
 import { skills, skillCategories } from "@/data/skills";
-import { Badge } from "@/components/ui/Badge";
 
 export const metadata = createMetadata({
   title: "Resume | Waqar Ahmad",
   description:
-    "Professional resume of Waqar Ahmad — Senior Full-Stack Developer & WordPress Solutions Architect with 5+ years of production experience.",
+    "Resume of Waqar Ahmad, WordPress engineer, full-stack developer and AI specialist with 6+ years of experience.",
   path: "/resume",
 });
 
@@ -26,7 +25,7 @@ export default function ResumePage() {
           <AnimateOnScroll>
             <SectionHeading
               title="Resume"
-              subtitle="5+ years of production experience across the full stack."
+              subtitle="6+ years building, fixing and improving websites and web applications."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
@@ -41,11 +40,11 @@ export default function ResumePage() {
           <AnimateOnScroll>
             <SectionHeading
               title="Technical Skills"
-              subtitle="Proficiency across 30+ technologies."
+              subtitle="What I work with."
             />
           </AnimateOnScroll>
           <AnimateOnScroll delay={100}>
-            <SkillBars skills={skills} categories={skillCategories} />
+            <SkillsGrid skills={skills} categories={skillCategories} />
           </AnimateOnScroll>
         </Container>
       </section>
@@ -54,15 +53,11 @@ export default function ResumePage() {
       <section className="border-border border-t py-20 sm:py-28">
         <Container>
           <AnimateOnScroll>
-            <SectionHeading
-              title="Education"
-              subtitle="Formal education and continuous learning."
-            />
+            <SectionHeading title="Education" />
           </AnimateOnScroll>
 
           <AnimateOnScroll delay={100}>
             <div className="mx-auto max-w-3xl space-y-8">
-              {/* Formal Education */}
               {education.map((edu) => (
                 <div
                   key={edu.institution}
@@ -76,44 +71,9 @@ export default function ResumePage() {
                   </p>
                   <p className="text-text-muted mt-0.5 font-mono text-xs">
                     {edu.period}
-                    {edu.gpa && ` · GPA: ${edu.gpa}`}
                   </p>
-                  {edu.notes && (
-                    <p className="text-text-muted mt-2 text-sm">{edu.notes}</p>
-                  )}
                 </div>
               ))}
-
-              {/* Continuous Learning */}
-              <div>
-                <h3 className="text-text-muted mb-4 text-sm font-semibold tracking-wider uppercase">
-                  Continuous Learning
-                </h3>
-                <div className="space-y-4">
-                  {continuousLearning.map((item) => (
-                    <div
-                      key={item.title}
-                      className="border-border bg-surface-1 rounded-lg border p-5"
-                    >
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h4 className="text-text-primary text-sm font-semibold">
-                          {item.title}
-                        </h4>
-                        <span className="text-text-muted shrink-0 font-mono text-xs">
-                          {item.period}
-                        </span>
-                      </div>
-                      <div className="mt-2 flex flex-wrap gap-1.5">
-                        {item.topics.map((topic) => (
-                          <Badge key={topic} className="text-[10px]">
-                            {topic}
-                          </Badge>
-                        ))}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
             </div>
           </AnimateOnScroll>
         </Container>

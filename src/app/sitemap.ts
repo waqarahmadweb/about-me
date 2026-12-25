@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
+import { siteConfig } from "@/data/site-config";
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://waqarahmad.dev";
+const BASE_URL = siteConfig.url;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [

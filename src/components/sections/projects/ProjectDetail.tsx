@@ -20,12 +20,6 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
               Featured
             </span>
           )}
-          {project.client && (
-            <span className="text-text-muted text-sm">
-              Client: {project.client}
-            </span>
-          )}
-          <span className="text-text-muted text-sm">·</span>
           <span className="text-text-muted font-mono text-sm">
             {project.duration}
           </span>
@@ -68,9 +62,13 @@ export const ProjectDetail = ({ project }: ProjectDetailProps) => {
 
       {/* Case Study Sections */}
       <div className="space-y-10">
-        <CaseSection title="The Problem" content={project.problem} />
-        <CaseSection title="The Solution" content={project.solution} />
-        <CaseSection title="The Result" content={project.result} />
+        {project.problem && (
+          <CaseSection title="The Problem" content={project.problem} />
+        )}
+        <CaseSection title="What I Built" content={project.solution} />
+        {project.result && (
+          <CaseSection title="The Result" content={project.result} />
+        )}
       </div>
 
       {/* Full description */}

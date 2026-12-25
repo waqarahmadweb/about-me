@@ -34,9 +34,9 @@ export const ResumeTimeline = ({ experience }: ResumeTimelineProps) => {
             {exp.period} · {exp.type}
           </p>
 
-          {/* Responsibilities */}
+          {/* Highlights */}
           <ul className="mt-3 space-y-1">
-            {exp.responsibilities.map((item) => (
+            {exp.highlights.map((item) => (
               <li
                 key={item}
                 className="text-text-muted text-sm leading-relaxed before:mr-2 before:text-teal-500/50 before:content-['—']"
@@ -45,20 +45,6 @@ export const ResumeTimeline = ({ experience }: ResumeTimelineProps) => {
               </li>
             ))}
           </ul>
-
-          {/* Achievements */}
-          {exp.achievements.length > 0 && (
-            <ul className="mt-2 space-y-1">
-              {exp.achievements.map((item) => (
-                <li
-                  key={item}
-                  className="text-text-secondary text-sm leading-relaxed before:mr-2 before:text-amber-500/70 before:content-['★']"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
 
           {/* Technologies */}
           <div className="mt-3 flex flex-wrap gap-1.5">

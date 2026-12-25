@@ -2,10 +2,10 @@ import type { SiteConfig } from "@/types";
 
 export const siteConfig: SiteConfig = {
   name: "Waqar Ahmad",
-  title: "Waqar Ahmad | Full-Stack Engineer & WordPress Architect",
+  title: "Waqar Ahmad | WordPress Engineer & Full-Stack Developer",
   description:
-    "Senior Full-Stack Developer & WordPress Solutions Architect with 5+ years building and scaling production platforms. Specializing in custom plugin engineering, React/Next.js, and AI automation.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://waqarahmad.dev",
+    "WordPress engineer, full-stack developer and AI specialist with 6+ years of experience. I fix old systems and connect them to modern ones.",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://waqar-web.tryme.co",
   ogImage: "/og-default.png",
   author: {
     name: "Waqar Ahmad",
@@ -16,8 +16,6 @@ export const siteConfig: SiteConfig = {
   links: {
     github: "https://github.com/waqarahmadweb",
     linkedin: "https://www.linkedin.com/in/iahmadwaqar/",
-    fiverr: "https://www.fiverr.com/iwaqar_ahmad",
-    discord: "https://discord.com/users/waqarahmadweb",
     cal: "https://cal.com/waqar-ahmad-web",
   },
 };

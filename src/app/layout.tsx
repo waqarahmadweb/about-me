@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "full-stack developer",
-    "wordpress architect",
+    "wordpress engineer",
     "wordpress plugin developer",
     "react developer",
     "next.js developer",

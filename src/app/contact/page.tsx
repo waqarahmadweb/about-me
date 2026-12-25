@@ -11,7 +11,7 @@ import { siteConfig } from "@/data/site-config";
 export const metadata = createMetadata({
   title: "Contact | Waqar Ahmad",
   description:
-    "Get in touch for project inquiries, consulting, or technical partnerships. Available for remote freelance work.",
+    "Get in touch about a project. Available for remote work, per project, by the hour or monthly.",
   path: "/contact",
 });
 
@@ -71,7 +71,7 @@ export default function ContactPage() {
                   Prefer a Live Chat?
                 </h3>
                 <p className="text-text-muted mt-1 text-sm">
-                  Book a free 15-minute consultation call.
+                  Book a 15-minute call.
                 </p>
                 <div className="mt-3">
                   <Button

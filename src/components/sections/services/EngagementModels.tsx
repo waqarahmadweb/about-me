@@ -5,7 +5,7 @@ interface EngagementModel {
   title: string;
   description: string;
   ideal: string;
-  minimum: string;
+  price: string;
 }
 
 interface EngagementModelsProps {
@@ -40,9 +40,9 @@ export const EngagementModels = ({ models }: EngagementModelsProps) => {
           </div>
 
           <div className="mt-3">
-            <div className="text-text-muted text-xs">Starting at</div>
+            <div className="text-text-muted text-xs">Price</div>
             <div className="mt-0.5 font-mono text-sm font-semibold text-teal-400">
-              {model.minimum}
+              {model.price}
             </div>
           </div>
         </div>

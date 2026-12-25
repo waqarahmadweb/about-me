@@ -19,7 +19,7 @@ export const Footer = () => {
               {siteConfig.name}
             </Link>
             <p className="text-text-secondary mt-2 max-w-xs text-sm">
-              {siteConfig.description.slice(0, 120)}...
+              {siteConfig.description}
             </p>
           </div>
 

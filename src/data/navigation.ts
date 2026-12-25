@@ -21,16 +21,4 @@ export const socialLinks: SocialLink[] = [
     label: "Connect on LinkedIn",
     icon: "linkedin",
   },
-  {
-    platform: "Fiverr",
-    href: "https://www.fiverr.com/iwaqar_ahmad",
-    label: "Hire me on Fiverr",
-    icon: "fiverr",
-  },
-  {
-    platform: "Discord",
-    href: "https://discord.com/users/waqarahmadweb",
-    label: "Chat on Discord",
-    icon: "discord",
-  },
 ];
